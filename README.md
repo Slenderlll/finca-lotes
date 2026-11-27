@@ -5,6 +5,7 @@ Aplicación full stack para registrar los lotes de café de una finca: de qué p
 Entrega final del reto · Desarrollo Full Stack · Universidad Tecmilenio
 
 - **Aplicación publicada:** https://finca-lotes.vercel.app
+- **Video demostrativo:** https://drive.google.com/file/d/1168uLTnvTi6Wf-C3jB53W2f5RTt8Jopp/view?usp=sharing
 - **Versión del avance:** etiqueta [`avance-reto`](https://github.com/Slenderlll/finca-lotes/tree/avance-reto)
 
 **Tecnologías:** React 19, React Router 7 y Vite (frontend) · Node.js 22, Express 5, MongoDB con Mongoose, JWT, bcryptjs y express-validator (backend) · Frankfurter (API externa) · Jest, Vitest, Testing Library, Playwright y Newman (pruebas) · Vercel y MongoDB Atlas (nube).
