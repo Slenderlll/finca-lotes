@@ -1,0 +1,120 @@
+{
+  "fecha": "2026-11-27T20:15:26.822Z",
+  "url": "http://localhost:3000",
+  "total": 22,
+  "correctos": 22,
+  "fallidos": 0,
+  "erroresConsola": [],
+  "pasos": [
+    {
+      "paso": "Invitado ve el inventario en modo consulta, sin botones de edición",
+      "resultado": "correcto",
+      "ms": 857
+    },
+    {
+      "paso": "Invitado que abre /cotizador es enviado al inicio de sesión",
+      "resultado": "correcto",
+      "ms": 107
+    },
+    {
+      "paso": "Login valida los campos vacíos en el navegador",
+      "resultado": "correcto",
+      "ms": 140
+    },
+    {
+      "paso": "Login con contraseña incorrecta muestra el error del servidor (401)",
+      "resultado": "correcto",
+      "ms": 362
+    },
+    {
+      "paso": "Registro crea una cuenta de operador y regresa a la página que se pidió (/cotizador)",
+      "resultado": "correcto",
+      "ms": 415
+    },
+    {
+      "paso": "Operador no ve \"Eliminar\" ni el menú de Usuarios, y /usuarios le niega el acceso",
+      "resultado": "correcto",
+      "ms": 304
+    },
+    {
+      "paso": "Crear lote: el servidor rechaza datos inválidos y los muestra por campo",
+      "resultado": "correcto",
+      "ms": 441
+    },
+    {
+      "paso": "Crear lote MN-2026-953 con notas que contienen HTML",
+      "resultado": "correcto",
+      "ms": 292
+    },
+    {
+      "paso": "El HTML de las notas se muestra como texto y no se ejecuta",
+      "resultado": "correcto",
+      "ms": 25
+    },
+    {
+      "paso": "Editar el lote actualiza la tarjeta sin recargar",
+      "resultado": "correcto",
+      "ms": 477
+    },
+    {
+      "paso": "El detalle del lote muestra su valor en USD, EUR y JPY (API externa)",
+      "resultado": "correcto",
+      "ms": 166
+    },
+    {
+      "paso": "Cotizador calcula el precio en yenes con el tipo de cambio del día",
+      "resultado": "correcto",
+      "ms": 221
+    },
+    {
+      "paso": "Si la API externa falla, el cotizador lo explica y ofrece reintentar",
+      "resultado": "correcto",
+      "ms": 417
+    },
+    {
+      "paso": "Cerrar sesión e iniciar como administración",
+      "resultado": "correcto",
+      "ms": 520
+    },
+    {
+      "paso": "Filtrar por estado Vendido y ordenar por precio",
+      "resultado": "correcto",
+      "ms": 195
+    },
+    {
+      "paso": "Búsqueda sin resultados muestra un estado vacío",
+      "resultado": "correcto",
+      "ms": 1041
+    },
+    {
+      "paso": "Paginación: la segunda página trae otros lotes",
+      "resultado": "correcto",
+      "ms": 355
+    },
+    {
+      "paso": "Admin cambia el rol del operador de prueba y lo regresa",
+      "resultado": "correcto",
+      "ms": 288
+    },
+    {
+      "paso": "Admin elimina la cuenta de prueba con confirmación",
+      "resultado": "correcto",
+      "ms": 245
+    },
+    {
+      "paso": "Admin elimina el lote MN-2026-953 con confirmación",
+      "resultado": "correcto",
+      "ms": 659
+    },
+    {
+      "paso": "Un token inválido en el navegador cierra la sesión y lo explica",
+      "resultado": "correcto",
+      "ms": 203
+    },
+    {
+      "paso": "Vista móvil (390 px): inventario, formulario y login sin desplazamiento horizontal",
+      "resultado": "correcto",
+      "ms": 1566
+    }
+  ]
+}

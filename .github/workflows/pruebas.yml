@@ -1,0 +1,47 @@
+# Integración continua: en cada push y pull request compila el frontend y corre
+# las pruebas del backend (Jest) y del frontend (Vitest). El despliegue lo hace
+# Vercel por su cuenta al recibir el push en main.
+name: Pruebas
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  pruebas:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: |
+            package-lock.json
+            frontend/package-lock.json
+
+      - name: Reutilizar el binario de MongoDB para las pruebas
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/mongodb-binaries
+          key: mongodb-binaries-${{ runner.os }}-${{ hashFiles('package-lock.json') }}
+
+      - name: Instalar dependencias
+        run: npm ci && npm ci --prefix frontend
+
+      - name: Compilar el frontend
+        run: npm run build
+
+      - name: Pruebas del backend (Jest, con cobertura)
+        run: npm run test:ci
+
+      - name: Pruebas del frontend (Vitest)
+        run: npm run test:front

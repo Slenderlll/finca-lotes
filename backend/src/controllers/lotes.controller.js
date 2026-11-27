@@ -9,9 +9,19 @@ const LIMITE_POR_DEFECTO = 12;
 // Escapa la búsqueda del usuario para usarla como texto literal dentro de una expresión regular
 const escaparRegex = (texto) => texto.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 
-// GET /api/lotes?buscar=&estado=&variedad=&pagina=&limite=
+// Cada orden termina en el código para que la paginación sea estable con valores repetidos
+const ORDEN = {
+  recientes: { fechaCosecha: -1, codigo: -1 },
+  precio: { precioKg: -1, codigo: 1 },
+  puntaje: { puntaje: -1, codigo: 1 },
+  kilos: { kilos: -1, codigo: 1 },
+};
+
+// GET /api/lotes?buscar=&estado=&variedad=&orden=&pagina=&limite=
 const listar = async (req, res) => {
-  const { buscar, estado, variedad, pagina = 1, limite = LIMITE_POR_DEFECTO } = matchedData(req, { locations: ['query'] });
+  const {
+    buscar, estado, variedad, orden = 'recientes', pagina = 1, limite = LIMITE_POR_DEFECTO,
+  } = matchedData(req, { locations: ['query'] });
 
   const filtro = {};
   if (estado) filtro.estado = estado;
@@ -22,11 +32,11 @@ const listar = async (req, res) => {
   }
 
   const [lotes, total] = await Promise.all([
-    Lote.find(filtro).sort({ fechaCosecha: -1, codigo: -1 }).skip((pagina - 1) * limite).limit(limite),
+    Lote.find(filtro).sort(ORDEN[orden]).skip((pagina - 1) * limite).limit(limite),
     Lote.countDocuments(filtro),
   ]);
 
-  res.json({ lotes, total, pagina, paginas: Math.max(Math.ceil(total / limite), 1) });
+  res.json({ lotes, total, pagina, limite, paginas: Math.max(Math.ceil(total / limite), 1) });
 };
 
 // GET /api/lotes/resumen. Totales del inventario para el tablero.
@@ -59,9 +69,11 @@ const buscarLote = async (id) => {
   return lote;
 };
 
-// GET /api/lotes/:id
+// GET /api/lotes/:id. Incluye el nombre de quien lo registró, nunca su correo.
 const obtener = async (req, res) => {
-  res.json({ lote: await buscarLote(req.params.id) });
+  const lote = await buscarLote(req.params.id);
+  await lote.populate('creadoPor', 'nombre');
+  res.json({ lote });
 };
 
 // matchedData solo devuelve los campos declarados en las reglas, así el cliente

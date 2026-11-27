@@ -2,6 +2,8 @@
 
 const { body, param, query, validationResult } = require('express-validator');
 const { VARIEDADES, PROCESOS, ESTADOS } = require('../models/Lote');
+const { ROLES } = require('../models/Usuario');
+const { MONEDAS } = require('../services/tipoCambio');
 const { ErrorHttp } = require('./errores');
 
 const LONGITUD_MINIMA_PASSWORD = 8;
@@ -93,8 +95,11 @@ const reglasLote = [
   validar,
 ];
 
+const ORDENES = ['recientes', 'precio', 'puntaje', 'kilos'];
+
 const reglasListado = [
   query('buscar').optional().isString().withMessage('La búsqueda debe ser texto.').trim(),
+  query('orden').optional().isIn(ORDENES).withMessage(opcionesDe(ORDENES)),
   query('estado').optional().isIn(ESTADOS).withMessage(opcionesDe(ESTADOS)),
   query('variedad').optional().isIn(VARIEDADES).withMessage(opcionesDe(VARIEDADES)),
   query('pagina').optional().isInt({ min: 1 }).withMessage('La página debe ser un entero positivo.').toInt(),
@@ -102,4 +107,34 @@ const reglasListado = [
   validar,
 ];
 
-module.exports = { reglasRegistro, reglasLogin, reglasId, reglasLote, reglasListado };
+const reglasListadoUsuarios = [
+  query('buscar').optional().isString().withMessage('La búsqueda debe ser texto.').trim(),
+  query('rol').optional().isIn(ROLES).withMessage(opcionesDe(ROLES)),
+  validar,
+];
+
+const reglasRol = [body('rol').isIn(ROLES).withMessage(opcionesDe(ROLES)), validar];
+
+// ?monedas=USD,EUR se convierte en una lista y cada moneda debe estar entre las soportadas
+const reglasTipoCambio = [
+  query('monedas')
+    .optional()
+    .isString().withMessage('Las monedas deben ser texto, separadas por coma.')
+    .bail()
+    .customSanitizer((valor) => [...new Set(valor.toUpperCase().split(',').map((m) => m.trim()).filter(Boolean))])
+    .custom((lista) => lista.every((moneda) => MONEDAS.includes(moneda)))
+    .withMessage(opcionesDe(MONEDAS)),
+  validar,
+];
+
+module.exports = {
+  reglasRegistro,
+  reglasLogin,
+  reglasId,
+  reglasLote,
+  reglasListado,
+  reglasListadoUsuarios,
+  reglasRol,
+  reglasTipoCambio,
+  ORDENES,
+};

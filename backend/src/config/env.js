@@ -30,4 +30,7 @@ module.exports = {
     .split(',')
     .map((origen) => origen.trim())
     .filter(Boolean),
+  // API externa de tipos de cambio (Frankfurter, datos del Banco Central Europeo). No pide clave.
+  tipoCambioUrl: process.env.TIPO_CAMBIO_URL || 'https://api.frankfurter.dev/v1/latest',
+  tipoCambioCacheMin: Number(process.env.TIPO_CAMBIO_CACHE_MIN) || 60,
 };

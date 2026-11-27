@@ -1,0 +1,105 @@
+newman
+
+Finca Monte Nublado - Inventario de lotes
+
+□ Sistema
+└ Salud
+  GET http://localhost:3000/api/salud [200 OK, 896B, 57ms]
+  √  200
+
+□ Autenticación
+└ Login admin (guarda el token)
+  POST http://localhost:3000/api/auth/login [200 OK, 1.32kB, 136ms]
+  √  200 con token
+
+└ Login con contraseña incorrecta (401)
+  POST http://localhost:3000/api/auth/login [401 Unauthorized, 1.04kB, 135ms]
+  √  401
+
+└ Perfil
+  GET http://localhost:3000/api/auth/perfil [200 OK, 1.01kB, 7ms]
+  √  200
+
+□ Lotes
+└ Listar (público)
+  GET http://localhost:3000/api/lotes?estado=En bodega&limite=5 [200 OK, 2.94kB, 8ms]
+  √  200
+
+└ Listar ordenado por precio, página 2
+  GET http://localhost:3000/api/lotes?orden=precio&limite=3&pagina=2 [200 OK, 2.11kB, 8ms]
+  √  200 con paginación
+  √  ordenado por precio de mayor a menor
+
+└ Resumen (público)
+  GET http://localhost:3000/api/lotes/resumen [200 OK, 979B, 7ms]
+  √  200
+
+└ Crear sin token (401)
+  POST http://localhost:3000/api/lotes [401 Unauthorized, 953B, 4ms]
+  √  401
+
+└ Crear con datos inválidos (400)
+  POST http://localhost:3000/api/lotes [400 Bad Request, 1.47kB, 10ms]
+  √  400
+
+└ Crear (guarda el id)
+  POST http://localhost:3000/api/lotes [201 Created, 1.28kB, 10ms]
+  √  201
+
+└ Obtener uno
+  GET http://localhost:3000/api/lotes/6b09e5609521fbf119d055cf [200 OK, 1.31kB, 7ms]
+  √  200
+
+└ Actualizar
+  PUT http://localhost:3000/api/lotes/6b09e5609521fbf119d055cf [200 OK, 1.27kB, 10ms]
+  √  200 con los cambios
+
+└ Eliminar (solo admin)
+  DELETE http://localhost:3000/api/lotes/6b09e5609521fbf119d055cf [204 No Content, 781B, 9ms]
+  √  204
+
+└ Obtener el eliminado (404)
+  GET http://localhost:3000/api/lotes/6b09e5609521fbf119d055cf [404 Not Found, 925B, 5ms]
+  √  404
+
+□ Usuarios (solo admin)
+└ Listar usuarios sin token
+  GET http://localhost:3000/api/usuarios [401 Unauthorized, 953B, 3ms]
+  √  401
+
+└ Listar usuarios como admin
+  GET http://localhost:3000/api/usuarios [200 OK, 1.35kB, 9ms]
+  √  200 sin contraseñas
+
+└ Filtrar usuarios por rol
+  GET http://localhost:3000/api/usuarios?rol=admin [200 OK, 1.2kB, 7ms]
+  √  solo admins
+
+□ Tipo de cambio (API externa)
+└ Tipo de cambio MXN a USD, EUR y JPY
+  GET http://localhost:3000/api/tipo-cambio [200 OK, 1.1kB, 2ms]
+  √  200 con tasas válidas
+
+└ Moneda no soportada
+  GET http://localhost:3000/api/tipo-cambio?monedas=BTC [400 Bad Request, 1.02kB, 3ms]
+  √  400
+
+┌─────────────────────────┬───────────────────┬──────────────────┐
+│                         │          executed │           failed │
+├─────────────────────────┼───────────────────┼──────────────────┤
+│              iterations │                 1 │                0 │
+├─────────────────────────┼───────────────────┼──────────────────┤
+│                requests │                19 │                0 │
+├─────────────────────────┼───────────────────┼──────────────────┤
+│            test-scripts │                19 │                0 │
+├─────────────────────────┼───────────────────┼──────────────────┤
+│      prerequest-scripts │                 0 │                0 │
+├─────────────────────────┼───────────────────┼──────────────────┤
+│              assertions │                20 │                0 │
+├─────────────────────────┴───────────────────┴──────────────────┤
+│ total run duration: 2s                                         │
+├────────────────────────────────────────────────────────────────┤
+│ total data received: 6.91kB (approx)                           │
+├────────────────────────────────────────────────────────────────┤
+│ average response time: 23ms [min: 2ms, max: 136ms, s.d.: 40ms] │
+└────────────────────────────────────────────────────────────────┘
