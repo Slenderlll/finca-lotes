@@ -1,0 +1,44 @@
+
+ RUN  v5.1.2 C:/Users/693014/Desktop/Escuela/FullStack/finca-lotes/frontend
+
+ ✓ src/pruebas/cliente.test.js > cliente de la API > manda el token en Authorization cuando hay sesión 15ms
+ ✓ src/pruebas/cliente.test.js > cliente de la API > convierte la respuesta de error en ErrorApi con el detalle por campo 5ms
+ ✓ src/pruebas/cliente.test.js > cliente de la API > sin red lanza un error con status 0 y un mensaje para el usuario 4ms
+ ✓ src/pruebas/cliente.test.js > cliente de la API > un 401 con token avisa que la sesión venció; sin token no 3ms
+ ✓ src/pruebas/formato.test.js > formato > dinero respeta los decimales de cada moneda 11ms
+ ✓ src/pruebas/formato.test.js > formato > convertir multiplica los pesos por la tasa 2ms
+ ✓ src/pruebas/formato.test.js > formato > las fechas se muestran en UTC para no correrse un día 2ms
+ ✓ src/pruebas/formato.test.js > formato > un lote sin catación se marca como tal 1ms
+ ✓ src/pruebas/navegacion.test.jsx > navegación y rutas protegidas > sin sesión, /cotizador manda al inicio de sesión 383ms
+ ✓ src/pruebas/login.test.jsx > inicio de sesión > valida en el navegador antes de llamar al servidor 503ms
+ ✓ src/pruebas/navegacion.test.jsx > navegación y rutas protegidas > un operador no puede entrar a /usuarios ni ve el enlace en el menú 136ms
+ ✓ src/pruebas/cotizador.test.jsx > cotizador con tipo de cambio > solo ofrece lotes que no se han vendido 538ms
+ ✓ src/pruebas/inventario.test.jsx > inventario > sin sesión muestra los lotes de la base de datos en modo consulta 536ms
+ ✓ src/pruebas/inventario.test.jsx > inventario > el texto de un usuario se muestra como texto, nunca como HTML 75ms
+ ✓ src/pruebas/navegacion.test.jsx > navegación y rutas protegidas > el admin ve la administración de usuarios 108ms
+ ✓ src/pruebas/navegacion.test.jsx > navegación y rutas protegidas > una ruta inexistente muestra la página 404 15ms
+ ✓ src/pruebas/inventario.test.jsx > inventario > un operador puede editar pero no eliminar; el admin puede ambas 294ms
+ ✓ src/pruebas/cotizador.test.jsx > cotizador con tipo de cambio > calcula el total en la moneda del comprador 532ms
+ ✓ src/pruebas/login.test.jsx > inicio de sesión > con credenciales correctas guarda la sesión y entra al inventario 749ms
+ ✓ src/pruebas/inventario.test.jsx > inventario > los filtros y la paginación viajan a la API 407ms
+ ✓ src/pruebas/cotizador.test.jsx > cotizador con tipo de cambio > no deja cotizar más kilos de los que tiene el lote 342ms
+ ✓ src/pruebas/cotizador.test.jsx > cotizador con tipo de cambio > si la API externa no responde, lo explica y permite reintentar 72ms
+ ✓ src/pruebas/cotizador.test.jsx > cotizador con tipo de cambio > avisa cuando las tasas son las últimas conocidas 53ms
+ ✓ src/pruebas/navegacion.test.jsx > navegación y rutas protegidas > quien sale desde /cotizador no deja esa página como destino al siguiente que entra 821ms
+ ✓ src/pruebas/login.test.jsx > inicio de sesión > muestra el error del servidor cuando la contraseña es incorrecta 467ms
+ ✓ src/pruebas/inventario.test.jsx > inventario > la búsqueda espera a que se deje de escribir 549ms
+ ✓ src/pruebas/navegacion.test.jsx > navegación y rutas protegidas > si la sesión vence en una página protegida, se explica y después se regresa a ella 617ms
+ ✓ src/pruebas/navegacion.test.jsx > navegación y rutas protegidas > si el servidor rechaza la sesión guardada, se cierra y se explica por qué 70ms
+ ✓ src/pruebas/login.test.jsx > inicio de sesión > el registro pide nombre y contraseña de al menos 8 caracteres 469ms
+ ✓ src/pruebas/inventario.test.jsx > inventario > crear un lote muestra los errores del servidor junto a cada campo 418ms
+ ✓ src/pruebas/inventario.test.jsx > inventario > eliminar pide confirmación y luego llama a DELETE 232ms
+ ✓ src/pruebas/inventario.test.jsx > inventario > si la API falla, se ofrece reintentar 83ms
+ ✓ src/pruebas/inventario.test.jsx > inventario > el valor del inventario también se muestra en dólares (API externa) 55ms
+ ✓ src/pruebas/inventario.test.jsx > inventario > si la API externa falla, el inventario sigue funcionando y lo avisa 66ms
+ ✓ src/pruebas/login.test.jsx > inicio de sesión > cerrar sesión borra el token y regresa al login 771ms
+
+ Test Files  6 passed (6)
+      Tests  35 passed (35)
+   Start at  15:17:42
+   Duration  12.37s (environment 62%, tests 16%, setup 12%, transform 5%, import 4%, worker 1%)
+

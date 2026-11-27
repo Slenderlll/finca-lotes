@@ -1,0 +1,61 @@
+  console.error
+    No se pudo conectar a MongoDB: connect ECONNREFUSED 127.0.0.1:34254
+
+      11 |     await conectarUnaVez(mongoUri);
+      12 |   } catch (err) {
+    > 13 |     console.error('No se pudo conectar a MongoDB:', err.message);
+         |             ^
+      14 |     res.statusCode = 503;
+      15 |     res.setHeader('Content-Type', 'application/json');
+      16 |     return res.end(JSON.stringify({ error: 'Base de datos no disponible. Intenta de nuevo.' }));
+
+      at Server.error (api/index.js:13:13)
+
+  console.log
+    MongoDB conectado: 127.0.0.1/finca_vercel
+
+      at log (backend/src/config/db.js:12:11)
+
+---------------------------|---------|----------|---------|---------|-------------------
+File                       | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s 
+---------------------------|---------|----------|---------|---------|-------------------
+All files                  |   97.97 |    89.31 |   96.61 |   98.36 |                   
+ api                       |     100 |      100 |     100 |     100 |                   
+  index.js                 |     100 |      100 |     100 |     100 |                   
+ backend/src               |   97.77 |    85.71 |     100 |   97.72 |                   
+  app.js                   |   97.77 |    85.71 |     100 |   97.72 | 46                
+ backend/src/config        |   88.46 |    56.25 |   83.33 |      92 |                   
+  db.js                    |   92.85 |      100 |      75 |     100 |                   
+  env.js                   |   83.33 |    56.25 |     100 |   83.33 | 13,20             
+ backend/src/controllers   |     100 |      100 |     100 |     100 |                   
+  auth.controller.js       |     100 |      100 |     100 |     100 |                   
+  lotes.controller.js      |     100 |      100 |     100 |     100 |                   
+  tipoCambio.controller.js |     100 |      100 |     100 |     100 |                   
+  usuarios.controller.js   |     100 |      100 |     100 |     100 |                   
+ backend/src/middleware    |    95.6 |    89.47 |   93.75 |   96.29 |                   
+  auth.js                  |     100 |      100 |     100 |     100 |                   
+  errores.js               |   89.18 |    83.33 |      80 |    90.9 | 22-23,26          
+  validaciones.js          |     100 |      100 |     100 |     100 |                   
+ backend/src/models        |     100 |      100 |     100 |     100 |                   
+  Lote.js                  |     100 |      100 |     100 |     100 |                   
+  Usuario.js               |     100 |      100 |     100 |     100 |                   
+ backend/src/routes        |     100 |      100 |     100 |     100 |                   
+  auth.routes.js           |     100 |      100 |     100 |     100 |                   
+  lotes.routes.js          |     100 |      100 |     100 |     100 |                   
+  tipoCambio.routes.js     |     100 |      100 |     100 |     100 |                   
+  usuarios.routes.js       |     100 |      100 |     100 |     100 |                   
+ backend/src/services      |     100 |    96.15 |     100 |     100 |                   
+  tipoCambio.js            |     100 |    96.15 |     100 |     100 | 61                
+---------------------------|---------|----------|---------|---------|-------------------
+
+=============================== Coverage summary ===============================
+Statements   : 97.97% ( 387/395 )
+Branches     : 89.31% ( 117/131 )
+Functions    : 96.61% ( 57/59 )
+Lines        : 98.36% ( 361/367 )
+================================================================================
+Test Suites: 7 passed, 7 total
+Tests:       63 passed, 63 total
+Snapshots:   0 total
+Time:        22.267 s
+Ran all test suites.
